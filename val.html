@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day, My Love</title>
+    <style>
+        :root {
+            --rose-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --deep-red: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .section { display: none; }
+        .active { display: block; animation: fadeIn 1s ease-in; }
+
+        h1 { color: var(--deep-red); }
+        p { color: #555; line-height: 1.6; }
+
+        .btn {
+            background: var(--rose-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: scale(1.05); background: var(--deep-red); }
+
+        .rose-icon { font-size: 50px; margin-bottom: 10px; }
+
+        /* Surprise Animation */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            user-select: none;
+            z-index: 1;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step1" class="section active">
+            <div class="rose-icon">🌹</div>
+            <h1>Happy Rose Day!</h1>
+            <p>To the most beautiful flower in my garden of life. You make every day bloom with happiness.</p>
+            <button class="btn" onclick="nextStep(2)">Click for a Question</button>
+        </div>
+
+        <div id="step2" class="section">
+            <h1>Special Question...</h1>
+            <p>As we start this Valentine's week, I have to ask:</p>
+            <h3>Will you be my Valentine this year and always?</h3>
+            <button class="btn" onclick="nextStep(3)">Yes, Forever! ❤️</button>
+        </div>
+
+        <div id="step3" class="section">
+            <h1>My Note to You</h1>
+            <p>"Every time I look at you, I realize how lucky I am. You aren't just my girlfriend; you're my best friend and my home. Let's make this week unforgettable."</p>
+            <button class="btn" onclick="showSurprise()">One Last Surprise?</button>
+        </div>
+
+        <div id="step4" class="section">
+            <h1>I Love You!</h1>
+            <p>Check your screen! You deserve all the love in the world.</p>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function showSurprise() {
+            nextStep(4);
+            for(let i=0; i<50; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
